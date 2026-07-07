@@ -50,6 +50,28 @@ return {
 				{
 					elements = {
 						{
+							id = "breakpoints",
+							size = 0.25,
+						},
+						{
+							id = "scopes",
+							size = 0.25,
+						},
+						{
+							id = "watches",
+							size = 0.25,
+						},
+						{
+							id = "stacks",
+							size = 0.25,
+						},
+					},
+					position = "left",
+					size = 60,
+				},
+				{
+					elements = {
+						{
 							id = "repl",
 							size = 0.5,
 						},
@@ -60,24 +82,6 @@ return {
 					},
 					position = "bottom",
 					size = 0.25,
-				},
-				{
-					elements = {
-						{
-							id = "breakpoints",
-							size = 0.3,
-						},
-						{
-							id = "scopes",
-							size = 0.4,
-						},
-						{
-							id = "watches",
-							size = 0.3,
-						},
-					},
-					position = "left",
-					size = 60,
 				},
 			},
 			mappings = {
@@ -128,13 +132,13 @@ return {
 		vim.keymap.set("n", "<leader>dui", function()
 			require("dapui").toggle({ reset = true })
 		end, { desc = "[D]ebugger [UI]" })
-		vim.keymap.set("n", "<leader>ds", "<CMD>DapNew<CR>", { desc = "[D]ebugger Start" })
+		vim.keymap.set("n", "<leader>ds", "<CMD>DapNew<CR>", { desc = "[D]ebugger [S]tart" })
 		vim.keymap.set("n", "<F12>", "<CMD>DapToggleBreakpoint<CR>", { desc = "Debugger [T]oggle [B]reakpoint" })
-		vim.keymap.set("n", "<leader>cb", "<CMD>DapClearBreakpoint<CR>", { desc = "Debugger [T]oggle [B]reakpoint" })
+		vim.keymap.set("n", "<leader>cb", "<CMD>DapClearBreakpoint<CR>", { desc = "Debugger [C]lear [B]reakpoint" })
 		vim.keymap.set("n", "<F5>", "<CMD>DapContinue<CR>", { desc = "Debugger Continue" })
 		vim.keymap.set("n", "<F6>", "<CMD>DapStepOver<CR>", { desc = "Debugger Step Over" })
-		vim.keymap.set("n", "<F4>", "<CMD>DapStepInto<CR>", { desc = "Debugger Step Into" })
-		vim.keymap.set("n", "<F3>", "<CMD>DapStepOut<CR>", { desc = "Debugger Step Out" })
+		vim.keymap.set("n", "<F4>", "<CMD>DapStepOut<CR>", { desc = "Debugger Step Out" })
+		vim.keymap.set("n", "<F3>", "<CMD>DapStepInto<CR>", { desc = "Debugger Step Into" })
 		vim.keymap.set("n", "<leader>dr", "<CMD>DapRestartFrame<CR>", { desc = "[D]ebugger [R]estart Frame" })
 		vim.keymap.set("n", "<leader>dt", "<CMD>DapStop<CR>", { desc = "[D]ebugger [T]erminate" })
 	end,
